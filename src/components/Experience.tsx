@@ -4,6 +4,23 @@ import { Calendar, MapPin, Building } from 'lucide-react';
 const Experience = () => {
  const experiences = [
   {
+    company: 'Lotel Partners',
+    position: 'DevOps & Cloud Engineer',
+    duration: 'May 2026 - Present',
+    location: 'Morocco',
+    description: [
+      'Sole DevOps & Cloud Engineer responsible for designing, building, and operating the company\'s cloud platform from scratch across AWS, Kubernetes, CI/CD, DevSecOps, observability, and platform engineering.',
+      'Designed and managed AWS infrastructure with Terraform (IaC), provisioning 50+ cloud resources across development, staging, and production environments.',
+      'Architected and operated the production Kubernetes platform on Amazon EKS, leveraging Karpenter for dynamic node provisioning and autoscaling while ensuring scalability, security, and high availability.',
+      'Developed 20+ reusable Terraform modules and implemented GitOps with ArgoCD and Helm to standardize and automate infrastructure and application deployments.',
+      'Optimized CI/CD pipelines, reducing deployment time by 40% through automation, caching, and workflow optimization.',
+      'Strengthened DevSecOps by integrating Checkov, Trivy, Gitleaks, Snyk, SonarQube, and OWASP ZAP into CI/CD pipelines, enforcing IAM least-privilege policies, managing secrets with AWS Secrets Manager and IRSA (IAM Roles for Service Accounts), and implementing automated security scanning and compliance controls.',
+      'Automated infrastructure and operational workflows using Python and Bash, improving operational efficiency and reducing manual effort.',
+      'Implemented observability and alerting with Prometheus, Grafana, and Slack, and led production incident response, root cause analysis (RCA), and FinOps initiatives to improve platform reliability and cost efficiency.'
+    ],
+    technologies: ['AWS', 'Terraform', 'Kubernetes', 'EKS', 'Karpenter', 'ArgoCD', 'Helm', 'GitOps', 'Checkov', 'Trivy', 'Gitleaks', 'Snyk', 'SonarQube', 'OWASP ZAP', 'IRSA', 'Python', 'Bash', 'Prometheus', 'Grafana']
+  },
+  {
     company: 'IOVISION',
     position: 'DevOps & Full Stack Engineer ',
     duration: 'Feb 2025 - Jun 2025',

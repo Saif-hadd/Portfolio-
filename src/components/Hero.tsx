@@ -10,7 +10,7 @@ const Hero = () => {
   const [typingSpeed, setTypingSpeed] = useState(150);
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
 
-  const words = ['Full Stack Developer', 'DevOps Engineer', 'Cloud Architect', 'Innovation Catalyst'];
+  const words = ['DevOps & Cloud Engineer', 'Platform Engineer', 'Site Reliability Engineer', 'DevSecOps Specialist'];
 
   useEffect(() => {
     const handleMouseMove = (e: MouseEvent) => {
@@ -75,7 +75,7 @@ const Hero = () => {
   };
 
   const handleEmailClick = () => {
-    window.location.href = 'mailto:alex.haddedseif746@gmail.com?subject=Portfolio Contact&body=Hello Alex, I found your portfolio and would like to connect...';
+    window.location.href = 'mailto:Haddedseif746@gmail.com?subject=Portfolio Contact&body=Hello Saif, I found your portfolio and would like to connect...';
   };
 
   return (
@@ -122,7 +122,7 @@ const Hero = () => {
           <div className="mb-8 space-y-4">
             <div className="flex items-center justify-center mb-6">
               <Sparkles className="text-yellow-400 mr-4 animate-pulse" size={32} />
-              <span className="text-yellow-400 font-semibold text-lg tracking-wider">MY PORTFOLIO</span>
+              <span className="text-yellow-400 font-semibold text-lg tracking-wider">DEVOPS & CLOUD ENGINEER</span>
               <Sparkles className="text-yellow-400 ml-4 animate-pulse" size={32} />
             </div>
             
@@ -134,7 +134,7 @@ const Hero = () => {
             </h1>
             
             <div className="text-3xl md:text-4xl lg:text-5xl font-light mb-8 h-16 flex items-center justify-center">
-              <span className="text-gray-300 mr-4">I craft</span>
+              <span className="text-gray-300 mr-4">I'm a</span>
               <span className="relative">
                 <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-cyan-400 bg-clip-text text-transparent font-bold">
                   {text}
@@ -145,11 +145,11 @@ const Hero = () => {
             </div>
             
             <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed font-light">
-              Transforming visionary ideas into{' '}
+              I design, build, and operate{' '}
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 font-semibold">
-                production-ready solutions
+                secure, scalable cloud platforms
               </span>{' '}
-              with cutting-edge technologies and architectural excellence.
+              on AWS & Kubernetes — powered by GitOps, IaC, and DevSecOps automation.
             </p>
           </div>
 
@@ -162,7 +162,7 @@ const Hero = () => {
               <div className="absolute inset-0 bg-gradient-to-r from-blue-700 via-purple-700 to-cyan-700 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               <div className="relative flex items-center gap-3">
                 <Zap size={24} className="group-hover:animate-pulse" />
-                <span>Explore My Universe</span>
+                <span>Explore My Platforms</span>
               </div>
               <div className="absolute inset-0 bg-white/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700 skew-x-12"></div>
             </button>
