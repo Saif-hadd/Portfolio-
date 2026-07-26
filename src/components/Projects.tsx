@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { ExternalLink, Github, Zap,Shield, Dumbbell, Image, Sparkles, Star, TrendingUp } from 'lucide-react';
+import { ExternalLink, Github, Zap, Shield, Dumbbell, Image, Sparkles, Star, TrendingUp, Cloud, Terminal, GitBranch } from 'lucide-react';
 
 const Projects = () => {
   const sectionRef = useRef<HTMLElement>(null);
@@ -23,6 +23,87 @@ const Projects = () => {
   }, []);
 
   const projects = [
+    {
+      title: 'Production-Grade AWS EKS Platform',
+      subtitle: 'Reference Platform for Modern Platform Engineering & GitOps',
+      description:
+        'Designed and developed a production-grade AWS EKS reference platform showcasing modern Platform Engineering, Infrastructure as Code, and GitOps principles. Built with a modular Terraform architecture and isolated multi-environment design, ready for real-world enterprise deployment.',
+      image: 'https://images.pexels.com/photos/1181677/pexels-photo-1181677.jpeg?auto=compress&cs=tinysrgb&w=800',
+      technologies: ['AWS', 'Amazon EKS', 'Terraform', 'Kubernetes', 'Argo CD', 'Karpenter', 'IAM', 'IRSA', 'GitHub Actions'],
+      features: [
+        'Modular Terraform architecture with reusable infrastructure modules',
+        'Provisioned AWS infrastructure: Amazon VPC, EKS, IAM, IRSA, and Karpenter',
+        'Isolated Development, Staging, and Production environments',
+        'Secure remote Terraform state via Amazon S3, DynamoDB, and AWS KMS',
+        'AWS networking design with public, private, and intra subnets',
+        'GitOps-ready platform with Argo CD bootstrap configuration',
+        'Automated Terraform validation through GitHub Actions',
+        'Full technical documentation, architecture diagrams, and deployment guides'
+      ],
+      metrics: {
+        modules: '10+',
+        environments: '3'
+      },
+      github: 'https://github.com/Saif-hadd', // remplace par le lien exact du repo
+      demo: '#',
+      icon: Cloud,
+      gradient: 'from-yellow-500 via-orange-500 to-red-500',
+      featured: true
+    },
+    {
+      title: 'Kubernetes Troubleshooting Lab',
+      subtitle: '15 Real-World Production Failure Scenarios',
+      description:
+        'A production-oriented, hands-on knowledge base reproducing 15 real Kubernetes failure scenarios — each backed by runnable manifests, SRE-style root-cause analysis, and the exact kubectl commands an on-call engineer would run. Built to train real troubleshooting reflexes, not memorized commands.',
+      image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=800',
+      technologies: ['Kubernetes', 'EKS', 'Minikube', 'Docker', 'Linux', 'CoreDNS', 'RBAC', 'HPA', 'Karpenter', 'SRE', 'DevOps'],
+      features: [
+        'CrashLoopBackOff, ImagePullBackOff, OOMKilled, CPU Throttling',
+        'Pending Pods, Node NotReady, Karpenter provisioning issues',
+        'CoreDNS failures, Ingress misconfigurations, NetworkPolicy issues',
+        'PVC Pending, RBAC authorization failures, HPA scaling problems',
+        'etcd troubleshooting, API Server & admission webhook failures',
+        'Root cause analysis methodology with step-by-step diagnostic workflow',
+        'Compatible with Minikube, Kind, and Amazon EKS',
+        'Open source and community-driven'
+      ],
+      metrics: {
+        scenarios: '15',
+        environments: '3'
+      },
+      github: 'https://github.com/Saif-hadd/Kubernetes-Troubleshooting-Lab',
+      demo: '#',
+      icon: Terminal,
+      gradient: 'from-blue-500 via-cyan-500 to-teal-500',
+      featured: true
+    },
+    {
+      title: 'Auto Secure CI/CD Generator',
+      subtitle: 'Automated DevSecOps Pipeline Generation as a Service',
+      description:
+        'Production-ready SaaS platform that automatically generates secure, DevSecOps-ready GitHub Actions pipelines. Detects the technology stack, applies security best practices, and generates a hardened CI/CD pipeline in a single click.',
+      image: 'https://images.pexels.com/photos/8386434/pexels-photo-8386434.jpeg?auto=compress&cs=tinysrgb&w=800',
+      technologies: ['React', 'Node.js', 'PostgreSQL', 'Docker', 'GitHub Actions', 'DevSecOps', 'SAST', 'DAST'],
+      features: [
+        'GitHub OAuth integration and automatic technology stack detection',
+        'Secure CI/CD pipeline generation with DevSecOps best practices',
+        'Built-in SAST, DAST, dependency, and secrets scanning',
+        'Security scoring and CI/CD pipeline analyzer',
+        'One-click GitHub integration',
+        'Modern full-stack architecture: React, Node.js, PostgreSQL, and Docker'
+      ],
+      metrics: {
+        pipelines: '50+',
+        scans: '1K+'
+      },
+      github: '#', // remplace par le lien exact du repo
+      demo: '#',
+      icon: GitBranch,
+      gradient: 'from-indigo-500 via-purple-500 to-pink-500',
+      featured: true
+    },
+
+    
     {
   title: 'SecretHawk',
   subtitle: 'Your Guardian Against Exposed API Keys',
