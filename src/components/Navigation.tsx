@@ -1,126 +1,150 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, Code, Download } from 'lucide-react';
-import cvFile from '../assets/saif-eddine-cv.pdf';
+import { useEffect, useState } from 'react';
+import { Menu, X, Download, Github, Linkedin } from 'lucide-react';
+import { downloadCV, GITHUB_URL, LINKEDIN_URL } from '../data/profile';
 
-const Navigation = () => {
+const navItems = [
+  { name: 'Home', href: '#home' },
+  { name: 'About', href: '#about' },
+  { name: 'Experience', href: '#experience' },
+  { name: 'Projects', href: '#projects' },
+  { name: 'Expertise', href: '#expertise' },
+  { name: 'Contact', href: '#contact' },
+];
+
+export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [active, setActive] = useState('#home');
 
   useEffect(() => {
-    const handleScroll = () => {
-      const offset = window.scrollY;
-      setScrolled(offset > 50);
-    };
-
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const navItems = [
-    { name: 'Home', href: '#home' },
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Certifications', href: '#certifications' },
-    { name: 'Contact', href: '#contact' }
-  ];
+  useEffect(() => {
+    const sections = navItems
+      .map((item) => document.querySelector(item.href))
+      .filter((el): el is Element => Boolean(el));
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) setActive(`#${entry.target.id}`);
+        });
+      },
+      { rootMargin: '-40% 0px -55% 0px' }
+    );
+    sections.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
 
-  const scrollToSection = (href: string) => {
-    const element = document.querySelector(href);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
+  const go = (href: string) => {
     setIsOpen(false);
+    document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
   };
 
- const handleDownloadResume = () => {
-  const link = document.createElement('a');
-  link.href = cvFile;
-  link.download = 'Saif_Eddine_CV.pdf';
-  document.body.appendChild(link);
-  link.click();
-  document.body.removeChild(link);
-};
-
   return (
-    <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-      scrolled ? 'bg-gray-900/95 backdrop-blur-md shadow-lg' : 'bg-transparent'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          {/* Logo */}
-          <button
-            onClick={() => scrollToSection('#home')}
-            className="flex items-center group"
+    <nav
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
+        scrolled ? 'border-line bg-ink/90 backdrop-blur-md' : 'border-transparent bg-transparent'
+      }`}
+      aria-label="Main navigation"
+    >
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
+        <button
+          onClick={() => go('#home')}
+          className="font-mono text-sm font-medium tracking-widest text-primary hover:text-cloud transition-colors"
+          aria-label="Back to top — Saif Eddine Keraa"
+        >
+          SEK
+        </button>
+
+        <ul className="hidden lg:flex items-center gap-1">
+          {navItems.map((item) => (
+            <li key={item.name}>
+              <button
+                onClick={() => go(item.href)}
+                aria-current={active === item.href ? 'true' : undefined}
+                className={`px-3 py-1.5 text-sm rounded-md transition-colors ${
+                  active === item.href ? 'text-primary' : 'text-secondary hover:text-primary'
+                }`}
+              >
+                {item.name}
+              </button>
+            </li>
+          ))}
+        </ul>
+
+        <div className="hidden lg:flex items-center gap-1">
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile"
+            className="p-2 text-secondary hover:text-primary transition-colors"
           >
-            <div className="w-10 h-10 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg flex items-center justify-center mr-3 group-hover:scale-110 transition-transform duration-300">
-              <Code size={24} className="text-white" />
-            </div>
-            <span className="text-white font-bold text-xl group-hover:text-blue-300 transition-colors duration-300">Saif Eddine</span>
+            <Github size={17} />
+          </a>
+          <a
+            href={LINKEDIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
+            className="p-2 text-secondary hover:text-primary transition-colors"
+          >
+            <Linkedin size={17} />
+          </a>
+          <button
+            onClick={downloadCV}
+            className="ml-2 flex items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm text-primary hover:border-cloud/50 hover:text-cloud transition-colors"
+          >
+            <Download size={15} />
+            CV
           </button>
-
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
-            <div className="flex items-baseline space-x-8">
-              {navItems.map((item) => (
-                <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href)}
-                  className="text-gray-300 hover:text-white px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 hover:bg-white/10"
-                >
-                  {item.name}
-                </button>
-              ))}
-            </div>
-            
-            {/* Resume download button */}
-            <button
-              onClick={handleDownloadResume}
-              className="flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-lg font-medium hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105"
-            >
-              <Download size={16} />
-              <span>Resume</span>
-            </button>
-          </div>
-
-          {/* Mobile menu button */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setIsOpen(!isOpen)}
-              className="text-gray-300 hover:text-white inline-flex items-center justify-center p-2 rounded-md focus:outline-none transition-colors duration-200"
-            >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
         </div>
 
-        {/* Mobile Navigation */}
-        {isOpen && (
-          <div className="md:hidden">
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-gray-900/95 backdrop-blur-md rounded-lg mt-2">
-              {navItems.map((item) => (
+        <button
+          className="lg:hidden p-2 text-primary"
+          onClick={() => setIsOpen(!isOpen)}
+          aria-expanded={isOpen}
+          aria-label={isOpen ? 'Close menu' : 'Open menu'}
+        >
+          {isOpen ? <X size={22} /> : <Menu size={22} />}
+        </button>
+      </div>
+
+      {isOpen && (
+        <div className="lg:hidden border-t border-line bg-ink/95 backdrop-blur-md">
+          <ul className="px-6 py-4 space-y-1">
+            {navItems.map((item) => (
+              <li key={item.name}>
                 <button
-                  key={item.name}
-                  onClick={() => scrollToSection(item.href)}
-                  className="text-gray-300 hover:text-white block px-3 py-2 rounded-md text-base font-medium w-full text-left transition-colors duration-200 hover:bg-white/10"
+                  onClick={() => go(item.href)}
+                  className="block w-full py-2 text-left text-secondary hover:text-primary transition-colors"
                 >
                   {item.name}
                 </button>
-              ))}
+              </li>
+            ))}
+            <li className="flex items-center gap-4 pt-3">
+              <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="text-secondary hover:text-primary">
+                <Github size={18} />
+              </a>
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-secondary hover:text-primary">
+                <Linkedin size={18} />
+              </a>
               <button
-                onClick={handleDownloadResume}
-                className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-md font-medium w-full mt-2 hover:from-blue-600 hover:to-purple-700 transition-all duration-300"
+                onClick={downloadCV}
+                className="ml-auto flex items-center gap-2 rounded-md border border-line px-3 py-1.5 text-sm text-primary"
               >
-                <Download size={16} />
-                <span>Download Resume</span>
+                <Download size={15} />
+                Download CV
               </button>
-            </div>
-          </div>
-        )}
-      </div>
+            </li>
+          </ul>
+        </div>
+      )}
     </nav>
   );
-};
-
-export default Navigation;
+}

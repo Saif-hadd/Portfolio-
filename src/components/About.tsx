@@ -1,233 +1,77 @@
-import React, { useEffect, useRef } from 'react';
-import { Code, Server, Cloud, Zap, Sparkles, Rocket, Brain, Heart, User, Camera } from 'lucide-react';
+import SectionHeader from './SectionHeader';
+import { useReveal } from '../hooks/useReveal';
 import maPhoto from '../assets/ma-photo.jpg';
 
-const About = () => {
-  const sectionRef = useRef<HTMLElement>(null);
+const facts = [
+  { label: 'Focus', value: 'Platform Engineering · Cloud Native Infrastructure' },
+  { label: 'Approach', value: 'Automate it once, make it reliable forever' },
+  { label: 'Belief', value: 'Security is designed in, not bolted on' },
+  { label: 'Currently', value: 'Sole platform owner — Lotel Partners, Morocco' },
+];
 
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('animate-fadeInUp');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const elements = sectionRef.current?.querySelectorAll('.animate-on-scroll');
-    elements?.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
-  const highlights = [
-    {
-      icon: Server,
-      title: 'DevOps & Platform Engineering',
-      description: 'Building resilient CI/CD pipelines and self-service platforms that let teams ship faster and safer',
-      gradient: 'from-purple-500 to-pink-500',
-      delay: '0s'
-    },
-    {
-      icon: Cloud,
-      title: 'Cloud & Infrastructure as Code',
-      description: 'Architecting scalable, multi-environment cloud infrastructure on AWS and Azure with Terraform and Kubernetes',
-      gradient: 'from-orange-500 to-red-500',
-      delay: '0.2s'
-    },
-    {
-      icon: Code,
-      title: 'Full Stack Engineering',
-      description: 'Architecting seamless experiences from pixel-perfect UIs to robust backend systems',
-      gradient: 'from-blue-500 to-cyan-500',
-      delay: '0.4s'
-    },
-    {
-      icon: Brain,
-      title: 'AI Integration',
-      description: 'Leveraging artificial intelligence to create intelligent, adaptive applications',
-      gradient: 'from-green-500 to-teal-500',
-      delay: '0.6s'
-    }
-  ];
+export default function About() {
+  const ref = useReveal<HTMLElement>();
 
   return (
-    <section ref={sectionRef} className="py-32 bg-gradient-to-b from-gray-900 via-slate-900 to-gray-900 relative overflow-hidden" id="about">
-      {/* Background effects */}
-      <div className="absolute inset-0">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
-      </div>
+    <section id="about" ref={ref} className="mx-auto max-w-6xl px-6 py-24 md:py-32">
+      <SectionHeader
+        index="01"
+        label="About"
+        title="Platforms are products. Developers are their users."
+      />
 
-      <div className="max-w-7xl mx-auto px-4 relative z-10">
-        {/* Section header */}
-        <div className="text-center mb-20 animate-on-scroll">
-          <div className="flex items-center justify-center mb-6">
-            <Sparkles className="text-yellow-400 mr-4 animate-pulse" size={24} />
-            <span className="text-yellow-400 font-semibold text-sm tracking-widest uppercase">About Me</span>
-            <Sparkles className="text-yellow-400 ml-4 animate-pulse" size={24} />
-          </div>
-          
-          <h2 className="text-5xl md:text-7xl font-black text-white mb-8 relative">
-            <span className="bg-gradient-to-r from-white via-blue-200 to-purple-200 bg-clip-text text-transparent">
-              Engineering Reliable Platforms
-            </span>
-            <div className="absolute -inset-1 bg-gradient-to-r from-blue-600/20 via-purple-600/20 to-cyan-600/20 rounded-lg blur-xl"></div>
-          </h2>
-          
-          <div className="w-32 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 mx-auto rounded-full"></div>
+      <div className="grid gap-14 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+        <div className="reveal space-y-6 text-secondary leading-relaxed">
+          <p className="text-lg text-primary leading-relaxed">
+            I'm a DevOps &amp; Cloud Engineer who fell for the moment a distributed system fails
+            — and the discipline of designing one that doesn't.
+          </p>
+          <p>
+            My path started in full-stack development, where I kept running into the same wall:
+            software that worked locally but had nowhere reliable to live. That pulled me toward
+            infrastructure — first Docker and pipelines, then Terraform, Kubernetes, and
+            production platforms on AWS. Today I own cloud infrastructure end to end: designing
+            it as code, shipping it through GitOps, securing it by default, and observing it in
+            production.
+          </p>
+          <p>
+            I see Platform Engineering as building a product whose users are engineers. A good
+            platform makes the safe path the easy path: a developer pushes a commit and gets a
+            scanned, versioned, progressively delivered deployment — without writing a line of
+            YAML for it. That's the standard I hold my infrastructure to.
+          </p>
+          <p>
+            What drives me is operational reality over theory: multi-environment AWS estates,
+            EKS clusters that survive node failures, incident response with honest root-cause
+            analysis, and automation that removes toil instead of moving it somewhere else.
+          </p>
         </div>
 
-        {/* Profile Photo Section */}
-        <div className="flex justify-center mb-16 animate-on-scroll">
-          <div className="relative group">
-            {/* Main photo container */}
-            <div className="relative w-80 h-80 mx-auto">
-              {/* Animated rings */}
-              <div className="absolute inset-0 rounded-full border-2 border-blue-500/30 animate-spin-slow"></div>
-              <div className="absolute inset-4 rounded-full border-2 border-purple-500/30 animate-spin-reverse"></div>
-              <div className="absolute inset-8 rounded-full border-2 border-cyan-500/30 animate-spin-slow"></div>
-              
-              {/* Photo frame with gradient border */}
-              <div className="absolute inset-12 bg-gradient-to-br from-blue-600 via-purple-600 to-cyan-600 rounded-full p-1">
-                <div className="w-full h-full bg-gradient-to-br from-slate-800 to-slate-900 rounded-full overflow-hidden relative">
-                  <div className="w-full h-full bg-gradient-to-br from-blue-500/20 via-purple-500/20 to-cyan-500/20 flex items-center justify-center relative">
-                    <img 
-                      src={maPhoto}
-                      alt="Saif Eddine - DevOps & Platform Engineer"
-                      className="w-full h-full object-cover rounded-full"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent rounded-full"></div>
-                  </div>
-                </div>
-              </div>
+        <aside className="reveal">
+          <figure>
+            <img
+              src={maPhoto}
+              alt="Portrait of Saif Eddine Keraa"
+              loading="lazy"
+              className="aspect-[4/5] w-full rounded-lg border border-line object-cover grayscale"
+            />
+            <figcaption className="mt-3 font-mono text-xs text-secondary">
+              Saif Eddine Keraa · DevOps &amp; Cloud Engineer
+            </figcaption>
+          </figure>
 
-              {/* Floating tech icons */}
-              <div className="absolute top-8 right-8 w-12 h-12 bg-blue-500/20 backdrop-blur-sm rounded-lg flex items-center justify-center animate-float">
-                <Cloud size={24} className="text-blue-400" />
+          <dl className="mt-8 space-y-5 border-t border-line pt-6">
+            {facts.map((f) => (
+              <div key={f.label}>
+                <dt className="font-mono text-[11px] uppercase tracking-[0.18em] text-cloud">
+                  {f.label}
+                </dt>
+                <dd className="mt-1 text-sm text-secondary leading-relaxed">{f.value}</dd>
               </div>
-              <div className="absolute bottom-8 left-8 w-12 h-12 bg-purple-500/20 backdrop-blur-sm rounded-lg flex items-center justify-center animate-float" style={{ animationDelay: '1s' }}>
-                <Server size={24} className="text-purple-400" />
-              </div>
-              <div className="absolute top-1/2 right-4 w-10 h-10 bg-cyan-500/20 backdrop-blur-sm rounded-lg flex items-center justify-center animate-float" style={{ animationDelay: '2s' }}>
-                <Code size={20} className="text-cyan-400" />
-              </div>
-              <div className="absolute top-1/2 left-4 w-10 h-10 bg-green-500/20 backdrop-blur-sm rounded-lg flex items-center justify-center animate-float" style={{ animationDelay: '3s' }}>
-                <Rocket size={20} className="text-green-400" />
-              </div>
-
-              {/* Photo upload hint (for development) */}
-              <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <div className="bg-slate-800/90 backdrop-blur-sm rounded-lg px-4 py-2 flex items-center gap-2">
-                  <Camera size={16} className="text-blue-400" />
-                  <span className="text-gray-300 text-sm">Professional Photo</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Glow effect */}
-            <div className="absolute inset-0 bg-gradient-to-br from-blue-600/20 via-purple-600/20 to-cyan-600/20 rounded-full blur-3xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-24">
-          {/* Professional intro */}
-          <div className="animate-on-scroll">
-            <div className="space-y-6">
-              <div className="flex items-center gap-3 mb-4">
-                <User className="text-blue-400" size={24} />
-                <h3 className="text-2xl font-bold text-white">Saif Eddine</h3>
-                <div className="flex-1 h-px bg-gradient-to-r from-blue-500/50 to-transparent"></div>
-              </div>
-              
-              <p className="text-xl text-gray-300 leading-relaxed">
-                I'm a <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 font-semibold">DevOps & Platform Engineer</span> passionate about building reliable, automated, and scalable cloud infrastructure. My journey began with curiosity about how distributed systems fail and recover, evolving into a focus on Infrastructure as Code, Kubernetes, and production-grade platform design.
-              </p>
-              
-              <p className="text-xl text-gray-300 leading-relaxed">
-                Today, I specialize in <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-400 font-semibold">cloud-native platform engineering</span> – designing Terraform modules, provisioning AWS/Azure infrastructure, and building GitOps workflows with Kubernetes and Argo CD that scale across multiple environments.
-              </p>
-              
-              <p className="text-xl text-gray-300 leading-relaxed">
-                When I'm not building infrastructure, you'll find me diagnosing Kubernetes failure scenarios, contributing to open-source DevSecOps tooling, and sharing troubleshooting methodologies with the SRE community. I believe in <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-green-400 font-semibold">reliability and security by design</span>.
-              </p>
-            </div>
-          </div>
-          
-          {/* Stats and achievements */}
-          <div className="space-y-8 animate-on-scroll">
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-6">
-              {[
-                { number: '10+', label: 'Projects Delivered' },
-                { number: '1+', label: 'Years Experience' },
-                { number: '15+', label: 'K8s Failure Scenarios' }
-              ].map((stat, index) => (
-                <div key={index} className="text-center group">
-                  <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-purple-400 mb-2 group-hover:scale-110 transition-transform duration-300">
-                    {stat.number}
-                  </div>
-                  <div className="text-gray-400 text-sm font-medium">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* Quick facts */}
-            <div className="bg-gradient-to-br from-slate-800/30 to-slate-900/30 backdrop-blur-sm rounded-2xl p-6 border border-white/10">
-              <h4 className="text-white font-bold text-lg mb-4 flex items-center gap-2">
-                <Sparkles size={20} className="text-yellow-400" />
-                Quick Facts
-              </h4>
-              <div className="space-y-3">
-                {[
-                  { label: 'Location', value: 'Tunisia, Sfax' },
-                  { label: 'Specialization', value: 'DevOps & Cloud Platform Engineering' },
-                  { label: 'Passion', value: 'Kubernetes & Infrastructure as Code' },
-                  { label: 'Philosophy', value: 'Reliability by Design' }
-                ].map((fact, index) => (
-                  <div key={index} className="flex justify-between items-center">
-                    <span className="text-gray-400">{fact.label}:</span>
-                    <span className="text-white font-medium">{fact.value}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Highlights grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {highlights.map((item, index) => (
-            <div
-              key={index}
-              className="animate-on-scroll group relative"
-              style={{ animationDelay: item.delay }}
-            >
-              <div className="relative bg-gradient-to-br from-slate-800/50 to-slate-900/50 backdrop-blur-sm p-8 rounded-3xl border border-white/10 hover:border-white/20 transition-all duration-500 transform hover:-translate-y-4 hover:scale-105">
-                <div className={`absolute inset-0 bg-gradient-to-br ${item.gradient} opacity-0 group-hover:opacity-10 rounded-3xl transition-opacity duration-500`}></div>
-                
-                <div className={`w-16 h-16 bg-gradient-to-br ${item.gradient} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
-                  <item.icon size={32} className="text-white" />
-                </div>
-                
-                <h3 className="text-2xl font-bold text-white mb-4 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-white group-hover:to-gray-300 transition-all duration-300">
-                  {item.title}
-                </h3>
-                <p className="text-gray-400 leading-relaxed group-hover:text-gray-300 transition-colors duration-300">
-                  {item.description}
-                </p>
-
-                <div className={`absolute -inset-1 bg-gradient-to-br ${item.gradient} rounded-3xl blur opacity-0 group-hover:opacity-20 transition-opacity duration-500`}></div>
-              </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </dl>
+        </aside>
       </div>
     </section>
   );
-};
-
-export default About;
+}
